@@ -57,13 +57,16 @@ const Header = () => {
             <li key={item.id}>
               <a
                 href={item.href}
-                className={`nl transition-colors duration-200 ${
+                className={`nl group/roll transition-colors duration-200 ${
                   activeSection === item.id
                     ? "on text-primary"
                     : "text-primary/75 hover:text-primary"
                 }`}
               >
-                {item.label}
+                <span className="text-roll">
+                  <span>{item.label}</span>
+                  <span aria-hidden="true">{item.label}</span>
+                </span>
               </a>
             </li>
           ))}
@@ -72,9 +75,12 @@ const Header = () => {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden md:inline-flex items-center gap-2 shimmer bg-primary text-cream text-sm font-medium px-5 py-2 rounded-full hover:bg-black transition-colors"
+            className="group/roll hidden md:inline-flex items-center gap-2 shimmer bg-primary text-cream text-sm font-medium px-5 py-2 rounded-full hover:bg-black transition-colors"
           >
-            Hire me
+            <span className="text-roll">
+              <span>Hire me</span>
+              <span aria-hidden="true">Hire me</span>
+            </span>
             <svg
               className="w-3.5 h-3.5"
               fill="none"
