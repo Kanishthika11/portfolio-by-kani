@@ -13,13 +13,7 @@ const Footer = () => {
             <div className="flex-grow h-px bg-black" />
           </div>
           <p className="text-sm text-secondary mt-2 self-center">
-            © 2026 K Kanishthika •{" "}
-            <a
-              href="mailto:kkanishthika1@gmail.com"
-              className="text-primary hover:underline"
-            >
-              kkanishthika1@gmail.com
-            </a>
+            © 2026 K Kanishthika
           </p>
         </div>
       </div>
