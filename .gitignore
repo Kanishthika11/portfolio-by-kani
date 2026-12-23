@@ -1,0 +1,69 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local raw source files (display copies live in public/images)
+/ai_infosys.pdf
+/anokhna.pdf
+/foundation level iitm certificate.pdf
+/Kani_img.jpeg
+
+# unused legacy template / superseded images
+/public/images/achievements/hackfinix-1.jpg
+/public/images/home/about-me/about-banner-img.svg
+/public/images/home/about-me/about-collage.jpg
+/public/images/home/about-me/about-sticker.png
+/public/images/home/about-me/resume-bg-img.svg
+/public/images/home/banner/banner-img.png
+/public/images/home/banner/wave-icon.svg
+/public/images/home/education-skill/
+/public/images/icon/dribble-icon.svg
+/public/images/icon/facebook-icon.svg
+/public/images/icon/linkedin-icon.svg
+/public/images/icon/web-icon.svg
+/public/images/skills/lightgbm.svg
+/public/images/skills/xgboost.svg
+/public/images/work/work-img-1.jpg
+/public/images/work/work-img-2.jpg
+/public/images/work/work-img-3.jpg
+/public/images/work/work-img-4.jpg
+/public/images/work/work-img-5.jpg
+/public/images/work/work-img-6.jpg
