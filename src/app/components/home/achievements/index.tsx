@@ -329,7 +329,7 @@ const Achievements = () => {
 
                     <div className="flex flex-col gap-2 pt-1">
                       <p className="text-sm md:text-[15px] font-bold uppercase tracking-wider text-primary">
-                        Key learnings
+                        Key takeaways
                       </p>
                       <ul className="flex flex-col gap-2">
                         {item.learnings.map((point) => (
