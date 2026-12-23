@@ -1,0 +1,69 @@
+{
+  "contactBar": {
+    "contactItems": [
+      {
+        "type": "email",
+        "label": "kkanishthika1@gmail.com",
+        "icon": "/images/icon/mail-icon.svg",
+        "link": "mailto:kkanishthika1@gmail.com"
+      },
+      {
+        "type": "phone",
+        "label": "+91 6379873249",
+        "icon": "/images/icon/call-icon.svg",
+        "link": "tel:+916379873249"
+      },
+      {
+        "type": "resume",
+        "label": "Resume",
+        "icon": "/images/icon/resume-icon.svg",
+        "link": "https://drive.google.com/file/d/1dW4GqyqiYEmJ-H2TbKkcJGBQgiKPgc46/view?usp=sharing"
+      }
+    ],
+    "socialItems": [
+      {
+        "platform": "github",
+        "icon": "/images/icon/github-icon.svg",
+        "link": "https://github.com/Kanishthika11"
+      },
+      {
+        "platform": "linkedin",
+        "icon": "/images/icon/linkedin-badge-icon.svg",
+        "link": "https://www.linkedin.com/in/kanishthika-k-a9aba7300/"
+      },
+      {
+        "platform": "email",
+        "icon": "/images/icon/mail-badge-icon.svg",
+        "link": "mailto:kkanishthika1@gmail.com"
+      }
+    ]
+  },
+  "contactLinks": {
+    "socialLinks": [
+      {
+        "title": "GitHub",
+        "href": "https://github.com/Kanishthika11"
+      },
+      {
+        "title": "LinkedIn",
+        "href": "https://www.linkedin.com/in/kanishthika-k-a9aba7300/"
+      },
+      {
+        "title": "Email",
+        "href": "mailto:kkanishthika1@gmail.com"
+      }
+    ],
+    "contactInfo": [
+      {
+        "type": "email",
+        "label": "kkanishthika1@gmail.com",
+        "link": "mailto:kkanishthika1@gmail.com"
+      },
+      {
+        "type": "phone",
+        "label": "+91 6379873249",
+        "link": "tel:+916379873249"
+      }
+    ]
+  }
+}
