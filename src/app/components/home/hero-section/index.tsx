@@ -5,7 +5,7 @@ const index = () => {
   return (
     <section
       id="hero"
-      className="relative hero-section overflow-hidden py-14 md:py-20 lg:py-24"
+      className="relative hero-section overflow-hidden pt-7 pb-10 md:pt-10 md:pb-14 lg:pt-12 lg:pb-16"
     >
       <div className="container">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-12 items-center justify-between">
