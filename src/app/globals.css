@@ -37,6 +37,10 @@ header button::before,
   content: none;
 }
 
+#contact button[type="submit"]::before {
+  background-color: #FAF3E6;
+}
+
 @keyframes achievement-slide {
   0% {
     transform: translateX(0);

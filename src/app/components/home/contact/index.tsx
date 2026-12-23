@@ -116,13 +116,13 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="no-print">
+    <section id="contact" className="no-print bg-[#021541]">
       <div className="container">
         <div className="pt-16 md:pt-24 pb-20">
           <ScrollReveal variant="clip-up">
-            <div className="flex items-center justify-between gap-2 border-b border-black pb-5 mb-9 md:mb-14">
-              <h2>Contact Me</h2>
-              <p className="text-xl text-accent">( 07 )</p>
+            <div className="flex items-center justify-between gap-2 border-b border-[#FAF3E6]/40 pb-5 mb-9 md:mb-14">
+              <h2 className="text-[#FAF3E6]">Contact Me</h2>
+              <p className="text-xl text-[#6EC6CF]">( 07 )</p>
             </div>
           </ScrollReveal>
 
@@ -133,12 +133,12 @@ const Contact = () => {
               <div className="flex flex-col gap-7 sm:gap-10">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
-                    <label htmlFor="name" className="label">
+                    <label htmlFor="name" className="block text-sm font-normal text-[#FAF3E6]/80 mb-1">
                       Name *
                     </label>
                     <input
                       required
-                      className="input"
+                      className="w-full bg-transparent border-b border-[#FAF3E6]/35 focus:border-[#6EC6CF] focus:outline-none py-2 text-[#FAF3E6]"
                       id="name"
                       name="name"
                       value={formData.name}
@@ -146,12 +146,12 @@ const Contact = () => {
                     />
                   </div>
                   <div>
-                    <label htmlFor="number" className="label">
+                    <label htmlFor="number" className="block text-sm font-normal text-[#FAF3E6]/80 mb-1">
                       Phone *
                     </label>
                     <input
                       required
-                      className="input"
+                      className="w-full bg-transparent border-b border-[#FAF3E6]/35 focus:border-[#6EC6CF] focus:outline-none py-2 text-[#FAF3E6]"
                       id="number"
                       type="tel"
                       name="number"
@@ -161,12 +161,12 @@ const Contact = () => {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="email" className="label">
+                  <label htmlFor="email" className="block text-sm font-normal text-[#FAF3E6]/80 mb-1">
                     Email *
                   </label>
                   <input
                     required
-                    className="input"
+                    className="w-full bg-transparent border-b border-[#FAF3E6]/35 focus:border-[#6EC6CF] focus:outline-none py-2 text-[#FAF3E6]"
                     id="email"
                     type="email"
                     name="email"
@@ -175,12 +175,12 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="message" className="label">
+                  <label htmlFor="message" className="block text-sm font-normal text-[#FAF3E6]/80 mb-1">
                     Message *
                   </label>
                   <textarea
                     required
-                    className="input"
+                    className="w-full bg-transparent border-b border-[#FAF3E6]/35 focus:border-[#6EC6CF] focus:outline-none py-2 text-[#FAF3E6]"
                     name="message"
                     id="message"
                     value={formData.message}
@@ -190,7 +190,7 @@ const Contact = () => {
                 </div>
 
                 {errorMsg && (
-                  <p className="text-sm text-red-700 font-medium">{errorMsg}</p>
+                  <p className="text-sm text-red-300 font-medium">{errorMsg}</p>
                 )}
               </div>
               </ScrollReveal>
@@ -199,10 +199,10 @@ const Contact = () => {
               <ScrollReveal variant="slide-right" delay={180}>
               <div className="flex flex-col gap-6 md:items-end md:text-right">
                 <div className="flex flex-col gap-3 max-w-md">
-                  <h3 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-black leading-tight">
+                  <h3 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#FAF3E6] leading-tight">
                     Let&apos;s Get in Touch.
                   </h3>
-                  <p className="text-base sm:text-lg text-secondary leading-relaxed">
+                  <p className="text-base sm:text-lg text-[#FAF3E6]/80 leading-relaxed">
                     Open to new opportunities, professional connections, and
                     meaningful collaborations.
                   </p>
@@ -214,7 +214,7 @@ const Contact = () => {
                     return (
                       <a
                         key={index}
-                        className="text-base sm:text-lg font-medium text-primary hover:text-accent hover:underline underline-offset-4 transition-colors"
+                        className="text-base sm:text-lg font-medium text-[#6EC6CF] hover:text-[#FAF3E6] hover:underline underline-offset-4 transition-colors"
                         href={value?.href || "#!"}
                         target={isExternal ? "_blank" : undefined}
                         rel={isExternal ? "noopener noreferrer" : undefined}
@@ -234,9 +234,9 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={sending}
-                className="relative overflow-hidden cursor-pointer w-fit py-2.5 sm:py-3.5 md:py-4 px-6 sm:px-8 border border-primary rounded-full group disabled:opacity-60 disabled:cursor-not-allowed"
+                className="relative overflow-hidden cursor-pointer w-fit py-2.5 sm:py-3.5 md:py-4 px-6 sm:px-8 border border-[#FAF3E6] rounded-full group disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <span className="relative z-10 text-lg md:text-xl font-medium text-primary group-hover:text-white transition-colors duration-300">
+                <span className="relative z-10 text-lg md:text-xl font-medium text-[#FAF3E6] group-hover:text-[#021541] transition-colors duration-300">
                   {sending ? "Sending..." : "Send Now"}
                 </span>
               </button>
@@ -246,7 +246,7 @@ const Contact = () => {
                   <a
                     key={index}
                     href={value?.link || "#!"}
-                    className="text-base lg:text-lg text-black font-normal border-b border-black pb-2 hover:text-primary hover:border-primary transition-colors"
+                    className="text-base lg:text-lg text-[#FAF3E6] font-normal border-b border-[#FAF3E6]/60 pb-2 hover:text-[#6EC6CF] hover:border-[#6EC6CF] transition-colors"
                   >
                     {value?.label}
                   </a>
