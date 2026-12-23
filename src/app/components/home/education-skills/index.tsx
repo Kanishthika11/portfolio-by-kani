@@ -81,13 +81,13 @@ const skillCategories = [
 const EducationSkills = () => {
   return (
     <section id="skills">
-      <div className="border-t border-softGray overflow-hidden">
+      <div className="bg-[#021541] border-t border-[#FAF3E6]/15 overflow-hidden">
         <div className="container relative z-10">
           <div className="relative z-10 py-14 md:py-20">
             <ScrollReveal variant="clip-up">
-              <div className="flex items-center justify-between gap-2 border-b border-black pb-5 mb-9 md:mb-14">
-                <h2>Technical Skills</h2>
-                <p className="text-xl text-accent">( 03 )</p>
+              <div className="flex items-center justify-between gap-2 border-b border-[#FAF3E6]/40 pb-5 mb-9 md:mb-14">
+                <h2 className="text-[#FAF3E6]">Technical Skills</h2>
+                <p className="text-xl text-[#6EC6CF]">( 03 )</p>
               </div>
             </ScrollReveal>
 
@@ -95,14 +95,14 @@ const EducationSkills = () => {
               {skillCategories.map((group, groupIndex) => (
                 <div
                   key={groupIndex}
-                  className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4 lg:gap-8 items-start pb-6 border-b border-mistGray/60 last:border-b-0 last:pb-0"
+                  className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4 lg:gap-8 items-start pb-6 border-b border-[#FAF3E6]/20 last:border-b-0 last:pb-0"
                 >
                   <ScrollReveal variant="slide-left" delay={groupIndex * 60}>
                     <div className="flex items-center gap-3.5 lg:pt-6">
-                      <div className="no-print w-3.5 h-3.5 rounded-full border border-primary bg-cream flex items-center justify-center shrink-0">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+                      <div className="no-print w-3.5 h-3.5 rounded-full border border-[#FAF3E6] bg-[#021541] flex items-center justify-center shrink-0">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#FAF3E6]"></div>
                       </div>
-                      <h5 className="text-lg xl:text-xl font-semibold text-black leading-snug">
+                      <h5 className="text-lg xl:text-xl font-semibold text-[#FAF3E6] leading-snug">
                         {group.category}
                       </h5>
                     </div>
@@ -115,7 +115,7 @@ const EducationSkills = () => {
                         variant="zoom-soft"
                         delay={groupIndex * 50 + skillIndex * 45}
                       >
-                        <div className="flex flex-col items-center justify-center gap-2 w-[104px] sm:w-[114px] min-h-[92px] py-3 px-2.5 bg-softGray/60 border border-mistGray rounded-xl hover:border-primary/40 hover:-translate-y-0.5 transition-all">
+                        <div className="flex flex-col items-center justify-center gap-2 w-[104px] sm:w-[114px] min-h-[92px] py-3 px-2.5 bg-[#FAF3E6] border border-[#FAF3E6]/30 rounded-xl hover:border-[#6EC6CF] hover:-translate-y-0.5 hover:shadow-lg transition-all">
                           <Image
                             src={getImgPath(skill.icon)}
                             alt={skill.name}
@@ -123,7 +123,7 @@ const EducationSkills = () => {
                             height={34}
                             className="w-8.5 h-8.5 object-contain"
                           />
-                          <p className="text-xs font-medium text-black text-center leading-tight">
+                          <p className="text-xs font-semibold text-[#021541] text-center leading-tight">
                             {skill.name}
                           </p>
                         </div>
