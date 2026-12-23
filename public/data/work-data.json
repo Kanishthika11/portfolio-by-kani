@@ -32,6 +32,8 @@
     },
     {
       "image": "/images/work/study-behavior-analytics.png",
+      "imageFit": "contain",
+      "imageBg": "#FFFFFF",
       "title": "Study Behavior Analytics",
       "description": "Built an end-to-end analytics pipeline integrating student study habits, stress levels, academic performance, and digital tool usage to uncover behavioral patterns and generate actionable insights through Tableau dashboards.",
       "demoLink": "https://public.tableau.com/app/profile/kanishthika.k/viz/ba_project_updated/Dashboard1?publish=yes",
@@ -39,7 +41,7 @@
     },
     {
       "image": "/images/work/surfaceguard-ai.jpg",
-      "imageFit": "contain",
+      "imageFit": "contain-top",
       "imageBg": "#FFFFFF",
       "title": "SurfaceGuard AI",
       "description": "Developed a deep learning-based industrial defect segmentation system using U-Net architectures and EfficientNet-B3 ensembles to identify and segment four types of surface defects in steel-strip images, achieving a 0.72065 public leaderboard score.",
