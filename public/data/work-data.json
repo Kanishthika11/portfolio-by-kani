@@ -1,0 +1,50 @@
+{
+  "workData": [
+    {
+      "image": "/images/work/schedula.jpg",
+      "title": "Schedula",
+      "description": "Built an intelligent scheduling system using greedy algorithms and backtracking to assign courses, faculty, and time slots while minimizing scheduling conflicts.",
+      "demoLink": "https://schedula-ivory.vercel.app/login",
+      "githubLink": "https://github.com/Kanishthika11/Schedula"
+    },
+    {
+      "image": "/images/work/iki-platform.jpg",
+      "title": "Industrial Knowledge Intelligence Platform",
+      "description": "An AI-powered platform that transforms fragmented industrial documents into a unified knowledge system, enabling intelligent information retrieval, knowledge discovery, and data-driven operational insights.",
+      "demoLink": "https://industrial-knowledge-intelligences.vercel.app/",
+      "githubLink": "https://github.com/Ravindranbit/industrial-knowledge-intelligence"
+    },
+    {
+      "image": "/images/work/securedocs.jpg",
+      "title": "SecureDocs – Secure Student Document Verification Portal",
+      "description": "Developed a full-stack document verification portal with encrypted document handling, multi-factor authentication, and role-based access control to ensure secure access and protect sensitive student records.",
+      "demoLink": "https://secure-document-verification-portal.vercel.app/",
+      "githubLink": "https://github.com/Kanishthika11/Secure-Document-Verification-portal"
+    },
+    {
+      "image": "/images/work/nexus-foundry.jpg",
+      "imageFit": "contain-top",
+      "imageBg": "linear-gradient(to bottom, #F7F4EF 0%, #F7F4EF 9.6%, #0F0601 9.6%, #0F0601 100%)",
+      "title": "NEXUS Foundry – Digital Twin",
+      "description": "Developed an intelligent foundry optimization platform that integrates Digital Twin technology, machine learning, and real-time data processing to analyze manufacturing operations and support data-driven process optimization.",
+      "demoLink": "https://nexus-foundry-frontend.onrender.com/",
+      "githubLink": "https://github.com/NEXUSFoundry-Your-Foundry-Optimizer"
+    },
+    {
+      "image": "/images/work/study-behavior-analytics.png",
+      "title": "Study Behavior Analytics",
+      "description": "Built an end-to-end analytics pipeline integrating student study habits, stress levels, academic performance, and digital tool usage to uncover behavioral patterns and generate actionable insights through Tableau dashboards.",
+      "demoLink": "https://public.tableau.com/app/profile/kanishthika.k/viz/ba_project_updated/Dashboard1?publish=yes",
+      "githubLink": "https://github.com/JAY-cloudbuster/study_tools_survey"
+    },
+    {
+      "image": "/images/work/surfaceguard-ai.jpg",
+      "imageFit": "contain",
+      "imageBg": "#FFFFFF",
+      "title": "SurfaceGuard AI",
+      "description": "Developed a deep learning-based industrial defect segmentation system using U-Net architectures and EfficientNet-B3 ensembles to identify and segment four types of surface defects in steel-strip images, achieving a 0.72065 public leaderboard score.",
+      "demoLink": "https://huggingface.co/spaces/KKanishthika/surfaceguard-ai",
+      "githubLink": "https://github.com/Kanishthika11/dl-genai-project-26-t3"
+    }
+  ]
+}
