@@ -9,12 +9,64 @@ const Contact = () => {
   const [sending, setSending] = useState(false);
   const [popupMessage, setPopupMessage] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    number?: string;
+    email?: string;
+    message?: string;
+  }>({});
   const [formData, setFormData] = useState({
     name: "",
     number: "",
     email: "",
     message: "",
   });
+
+  const validateForm = () => {
+    const errors: {
+      name?: string;
+      number?: string;
+      email?: string;
+      message?: string;
+    } = {};
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+    const rawPhone = formData.number.trim();
+    const digitsOnly = rawPhone.replace(/\D/g, "");
+
+    if (!name) {
+      errors.name = "Please enter your name.";
+    } else if (name.length < 2) {
+      errors.name = "Name must be at least 2 characters.";
+    } else if (!/^[a-zA-Z\s.'-]+$/.test(name)) {
+      errors.name = "Name can only contain letters and spaces.";
+    }
+
+    if (!rawPhone) {
+      errors.number = "Please enter your phone number.";
+    } else if (!/^[+]?[\d\s\-()]+$/.test(rawPhone)) {
+      errors.number = "Phone number can only contain digits and + - ( ).";
+    } else if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+      errors.number = "Enter a valid phone number (10–15 digits).";
+    }
+
+    if (!email) {
+      errors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      errors.email = "Please enter a valid email address (e.g. name@gmail.com).";
+    }
+
+    if (!message) {
+      errors.message = "Please enter a message.";
+    } else if (message.length < 10) {
+      errors.message = "Message must be at least 10 characters.";
+    }
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -46,12 +98,16 @@ const Contact = () => {
       email: "",
       message: "",
     });
+    setFieldErrors({});
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSending(true);
     setErrorMsg(null);
+
+    if (!validateForm()) return;
+
+    setSending(true);
 
     try {
       const response = await fetch(
@@ -63,11 +119,11 @@ const Contact = () => {
             Accept: "application/json",
           },
           body: JSON.stringify({
-            name: formData.name,
-            phone: formData.number,
-            email: formData.email,
-            message: formData.message,
-            _subject: `New Portfolio Message from ${formData.name}`,
+            name: formData.name.trim(),
+            phone: formData.number.trim(),
+            email: formData.email.trim(),
+            message: formData.message.trim(),
+            _subject: `New Portfolio Message from ${formData.name.trim()}`,
             _template: "table",
             _captcha: "false",
           }),
@@ -113,6 +169,12 @@ const Contact = () => {
       ...prevData,
       [name]: value,
     }));
+    if (fieldErrors[name as keyof typeof fieldErrors]) {
+      setFieldErrors((prev) => ({
+        ...prev,
+        [name]: undefined,
+      }));
+    }
   };
 
   return (
@@ -126,7 +188,11 @@ const Contact = () => {
             </div>
           </ScrollReveal>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-10">
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="flex flex-col gap-10"
+          >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               {/* Left: Contact form inputs */}
               <ScrollReveal variant="slide-left" delay={100}>
@@ -138,12 +204,22 @@ const Contact = () => {
                     </label>
                     <input
                       required
-                      className="w-full bg-transparent border-b border-[#FAF3E6]/35 focus:border-[#6EC6CF] focus:outline-none py-2 text-[#FAF3E6]"
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      className={`w-full bg-transparent border-b focus:outline-none py-2 text-[#FAF3E6] ${
+                        fieldErrors.name
+                          ? "border-red-400 focus:border-red-300"
+                          : "border-[#FAF3E6]/35 focus:border-[#6EC6CF]"
+                      }`}
                       id="name"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
                     />
+                    {fieldErrors.name && (
+                      <p className="text-xs text-red-300 mt-1.5">
+                        {fieldErrors.name}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label htmlFor="number" className="block text-sm font-normal text-[#FAF3E6]/80 mb-1">
@@ -151,13 +227,23 @@ const Contact = () => {
                     </label>
                     <input
                       required
-                      className="w-full bg-transparent border-b border-[#FAF3E6]/35 focus:border-[#6EC6CF] focus:outline-none py-2 text-[#FAF3E6]"
+                      aria-invalid={Boolean(fieldErrors.number)}
+                      className={`w-full bg-transparent border-b focus:outline-none py-2 text-[#FAF3E6] ${
+                        fieldErrors.number
+                          ? "border-red-400 focus:border-red-300"
+                          : "border-[#FAF3E6]/35 focus:border-[#6EC6CF]"
+                      }`}
                       id="number"
                       type="tel"
                       name="number"
                       value={formData.number}
                       onChange={handleChange}
                     />
+                    {fieldErrors.number && (
+                      <p className="text-xs text-red-300 mt-1.5">
+                        {fieldErrors.number}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div>
@@ -166,13 +252,23 @@ const Contact = () => {
                   </label>
                   <input
                     required
-                    className="w-full bg-transparent border-b border-[#FAF3E6]/35 focus:border-[#6EC6CF] focus:outline-none py-2 text-[#FAF3E6]"
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    className={`w-full bg-transparent border-b focus:outline-none py-2 text-[#FAF3E6] ${
+                      fieldErrors.email
+                        ? "border-red-400 focus:border-red-300"
+                        : "border-[#FAF3E6]/35 focus:border-[#6EC6CF]"
+                    }`}
                     id="email"
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                   />
+                  {fieldErrors.email && (
+                    <p className="text-xs text-red-300 mt-1.5">
+                      {fieldErrors.email}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-sm font-normal text-[#FAF3E6]/80 mb-1">
@@ -180,13 +276,23 @@ const Contact = () => {
                   </label>
                   <textarea
                     required
-                    className="w-full bg-transparent border-b border-[#FAF3E6]/35 focus:border-[#6EC6CF] focus:outline-none py-2 text-[#FAF3E6]"
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    className={`w-full bg-transparent border-b focus:outline-none py-2 text-[#FAF3E6] ${
+                      fieldErrors.message
+                        ? "border-red-400 focus:border-red-300"
+                        : "border-[#FAF3E6]/35 focus:border-[#6EC6CF]"
+                    }`}
                     name="message"
                     id="message"
                     value={formData.message}
                     onChange={handleChange}
                     rows={2}
                   />
+                  {fieldErrors.message && (
+                    <p className="text-xs text-red-300 mt-1.5">
+                      {fieldErrors.message}
+                    </p>
+                  )}
                 </div>
 
                 {errorMsg && (
