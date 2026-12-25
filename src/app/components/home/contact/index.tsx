@@ -107,44 +107,40 @@ const Contact = () => {
 
     if (!validateForm()) return;
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setErrorMsg(
+        "Contact form is not configured yet. Please email kkanishthika1@gmail.com directly."
+      );
+      return;
+    }
+
     setSending(true);
 
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/kkanishthika1@gmail.com",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: formData.name.trim(),
-            phone: formData.number.trim(),
-            email: formData.email.trim(),
-            message: formData.message.trim(),
-            _subject: `New Portfolio Message from ${formData.name.trim()}`,
-            _template: "table",
-            _captcha: "false",
-          }),
-        }
-      );
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Portfolio Message from ${formData.name.trim()}`,
+          from_name: "Kanishthika Portfolio",
+          name: formData.name.trim(),
+          phone: formData.number.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+        }),
+      });
 
       const data = await response.json();
-      const isSuccess =
-        response.ok && (data?.success === true || data?.success === "true");
 
-      if (isSuccess) {
+      if (response.ok && data?.success) {
         reset();
         setPopupMessage(
           "Your message has been sent successfully! Thank you for reaching out — I will get back to you soon."
-        );
-      } else if (
-        typeof data?.message === "string" &&
-        data.message.toLowerCase().includes("activation")
-      ) {
-        setPopupMessage(
-          'Almost ready! FormSubmit sent a one-time activation email to kkanishthika1@gmail.com. Please click "Activate Form" in that email once, and all messages will arrive straight in your inbox.'
         );
       } else {
         setErrorMsg(
