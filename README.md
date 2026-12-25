@@ -28,7 +28,7 @@ A clean, responsive, single-page developer portfolio designed around a light aes
 - **Custom Fixed Navigation:** Minimal `Kani` wordmark with scroll-spy active indicators, animated link underlines, smooth anchor scrolling, and a responsive mobile menu.
 - **Unique Per-Section Animations:** Lightweight native `IntersectionObserver`-driven reveal choreography (`clip-up`, `blur-in`, `slide-left`, `slide-right`, `zoom-soft`, `flip-up`, `rise`) with `prefers-reduced-motion` and print-stylesheet support.
 - **Swipeable Card Decks:** Interactive drag/swipe stacked photo and certificate decks with tilt physics, arrow controls, and a full-size click-to-preview lightbox (`Esc` to close).
-- **Working Contact Form:** FormSubmit AJAX integration wired directly to `kkanishthika1@gmail.com` with loading state, error handling, and a styled confirmation popup modal.
+- **Working Contact Form:** Web3Forms API integration wired directly to `kkanishthika1@gmail.com` with inline field validation, loading state, error handling, and a styled confirmation popup modal.
 - **Official Vector Tech Icons:** 37 locally bundled SVG logos for reliable rendering offline and in static exports.
 
 ---
@@ -67,7 +67,7 @@ A clean, responsive, single-page developer portfolio designed around a light aes
 - **UI & Language:** React 19, TypeScript 5
 - **Styling:** Tailwind CSS v4, custom CSS keyframes & theme tokens
 - **Fonts:** Bricolage Grotesque (`next/font/google`)
-- **Contact Delivery:** FormSubmit AJAX API
+- **Contact Delivery:** Web3Forms API (`NEXT_PUBLIC_WEB3FORMS_KEY`)
 - **Deployment:** Vercel / GitHub Pages (`.github/workflows/deploy.yml`)
 
 ---
@@ -133,6 +133,8 @@ portfolio-by-kani/
 git clone https://github.com/Kanishthika11/portfolio-by-kani.git
 cd portfolio-by-kani
 npm install
+cp .env.example .env.local
+# Add your Web3Forms access key inside .env.local
 npm run dev
 ```
 
