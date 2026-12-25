@@ -21,10 +21,11 @@ const index = () => {
             <div className="flex flex-col gap-3.5 max-w-2xl">
               <HeroTagline />
               <p className="hero-anim-body text-[#2B3748] text-base md:text-lg font-normal leading-relaxed">
-                I&apos;m fascinated by the world of software engineering,
-                artificial intelligence, and data science. I love building
-                applications, exploring machine learning, and finding creative
-                ways to solve real-world problems through technology.
+                Never out of questions, never short of curiosity, and always
+                ready for a new perspective. I believe there&apos;s something
+                valuable to take away from every experience, every challenge,
+                and every unfamiliar journey. Drawn to possibilities that push
+                boundaries and the innovations that redefine what&apos;s next.
               </p>
             </div>
 
