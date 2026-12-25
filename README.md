@@ -157,4 +157,4 @@ This generates the static export inside `out/`. `next.config.ts` automatically s
 - **Phone:** +91 6379873249
 - **GitHub:** [github.com/Kanishthika11](https://github.com/Kanishthika11)
 - **LinkedIn:** [linkedin.com/in/kanishthika-k-a9aba7300](https://www.linkedin.com/in/kanishthika-k-a9aba7300/)
-- **Resume:** [View on Google Drive](https://drive.google.com/file/d/1dW4GqyqiYEmJ-H2TbKkcJGBQgiKPgc46/view?usp=sharing)
+- **Resume:** [View on Google Drive](https://drive.google.com/file/d/1qnMZ0EsB6EnrTdLDs0_s5ckJV685KxjO/view?usp=sharing)
